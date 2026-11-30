@@ -4,159 +4,340 @@
 }
 
 :root {
-  --fontti-perhe: 'Open Sans';
-  --fontti-koko-otsikko: 20px;
-  --fontti-koko-leipäteksti: 14px;
-  --ikoni: 20px;
+  --fontti-perhe: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ikoni: 22px;
   --väli-x1: 4px;
   --väli-x2: 8px;
   --väli-x3: 16px;
   --väli-x4: 24px;
   --väli-x5: 32px;
-  --väri-musta: #1A1D20;
-  --väri-valkoinen: #FFFFFF;
+
+  --väri-musta: #0a0c10;
+  --väri-valkoinen: #f8fafc;
+  --väri-teksti-himmeä: #94a3b8;
+  --korostus: #7fffd4;
+  /* aquamarine */
+  --korostus-pehmeä: rgba(127, 255, 212, 0.12);
+  --lasi-tausta: rgba(255, 255, 255, 0.05);
+  --lasi-tausta-hover: rgba(255, 255, 255, 0.09);
+  --lasi-reuna: rgba(255, 255, 255, 0.12);
+  --lasi-reuna-hover: rgba(127, 255, 212, 0.45);
+  --lasi-varjo: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --pyöristys: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--fontti-perhe);
   color: var(--väri-valkoinen);
   margin: 0;
-  background: linear-gradient(to right, #000000, #3a3a3a, #000000);
+  min-height: 100vh;
+  line-height: 1.6;
+  background-color: var(--väri-musta);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(127, 255, 212, 0.1), transparent 36%),
+    radial-gradient(circle at 82% 28%, rgba(99, 102, 241, 0.12), transparent 40%),
+    linear-gradient(135deg, #090b0e 0%, #161b22 50%, #090b0e 100%);
+  background-attachment: fixed;
 }
 
 a {
   color: var(--väri-valkoinen);
   text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 a:hover {
-  color: aquamarine;
-  text-decoration: none;
+  color: var(--korostus);
   cursor: pointer;
 }
 
-header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.säiliö {
   width: 100%;
-  height: 100px;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 var(--väli-x4);
 }
 
-h1 {
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  font-weight: bold;
+/* Lasimainen yläpalkki */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: rgba(10, 12, 16, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--lasi-reuna);
 }
 
 .yläpalkki {
   display: flex;
+  justify-content: space-between;
   align-items: center;
+  height: 70px;
 }
 
-.logo {
-  display: flex;
-  height: 70px;
-  max-height: 100%;
+.brändi {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.teksti {
+.brändi span {
+  color: var(--korostus);
+}
+
+.navigaatio {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  height: 70px;
-  border-radius: 50%;
+  align-items: center;
+  gap: var(--väli-x4);
+  font-size: 0.95rem;
+}
+
+.github-linkki {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--lasi-tausta);
+  border: 1px solid var(--lasi-reuna);
+}
+
+.github-linkki:hover {
+  border-color: var(--korostus);
+  background: var(--korostus-pehmeä);
+}
+
+/* Hero-esittely */
+.hero {
+  padding: 64px 0 40px;
+  max-width: 660px;
+}
+
+.hero__tunniste {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: var(--väli-x3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--korostus);
+  background: var(--korostus-pehmeä);
+  border: 1px solid rgba(127, 255, 212, 0.25);
+  border-radius: 999px;
+}
+
+h1.teksti {
+  margin: 0 0 var(--väli-x3);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 35%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__kuvaus {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--väri-teksti-himmeä);
+}
+
+/* Osioiden otsikot */
+.osion-otsikko {
+  margin-bottom: var(--väli-x4);
+}
+
+.osion-otsikko h2 {
+  margin: 0 0 4px;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.osion-otsikko p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--väri-teksti-himmeä);
+}
+
+/* Projektit — lasimaiset kortit */
+.sisältö__eka {
+  width: 100%;
+  padding: var(--väli-x3) 0 48px;
 }
 
 .projektit {
-  display: flex;
-  justify-content: center;
-  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--väli-x4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.sisältö__eka {
+.projektit__lista {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
+  padding: 28px;
+  background: var(--lasi-tausta);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--lasi-reuna);
+  border-radius: var(--pyöristys);
+  box-shadow: var(--lasi-varjo);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.projektit__lista:hover {
+  transform: translateY(-5px);
+  background: var(--lasi-tausta-hover);
+  border-color: var(--lasi-reuna-hover);
+}
+
+.kortti__yläosa h3 {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--väri-valkoinen);
+}
+
+.tagit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--väli-x2);
+  margin-bottom: var(--väli-x3);
+}
+
+.tagit span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--korostus);
+  border: 1px solid rgba(127, 255, 212, 0.22);
+}
+
+.kortti__kuvaus {
+  margin: 0 0 var(--väli-x4);
+  font-size: 0.95rem;
+  color: var(--väri-teksti-himmeä);
+}
+
+.kortti__linkit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.nappi {
+  display: inline-flex;
   align-items: center;
-  width: 100%;
-  max-width: 100%;
-  min-width: 100%;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.sisältö__eka ul li::after {
-  content: '|';
-  margin: 0 var(--väli-x2)
+.nappi--ensisijainen {
+  background: var(--korostus);
+  color: #0a0c10;
 }
 
-.sisältö__eka li:last-child::after {
-  content: none;
+.nappi--ensisijainen:hover {
+  background: #a7ffeb;
+  color: #0a0c10;
 }
 
+.nappi--toissijainen {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--väri-valkoinen);
+  border: 1px solid var(--lasi-reuna);
+}
+
+.nappi--toissijainen:hover {
+  border-color: var(--korostus);
+  color: var(--korostus);
+}
+
+/* Yhteystiedot — lasimaiset kortit + säilytetty shake-animaatio */
 .sisältö__toka {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   width: 100%;
-  max-width: 100%;
-  min-width: 100%;
+  padding: var(--väli-x3) 0 64px;
 }
 
-.sähköposti {
+.yhteystiedot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--väli-x3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sähköposti,
+.linkedin {
   display: flex;
-  justify-content: center;
   align-items: center;
-  border-radius: 25px;
-  border: solid 2px #ffffff;
-  content: none;
-  padding: var(--väli-x2);
-  margin: var(--väli-x1);
-  gap: var(--väli-x2);
-  font-weight: bold;
+  gap: var(--väli-x3);
+  padding: 18px 22px;
+  border-radius: var(--pyöristys);
+  background: var(--lasi-tausta);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--lasi-reuna);
+  box-shadow: var(--lasi-varjo);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.sähköposti:hover {
-  background: #999999;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
-  transition: box-shadow 0.1s ease;
-  color: #3a3a3a;
+.sähköposti:hover,
+.linkedin:hover {
+  transform: translateY(-3px);
+  background: var(--lasi-tausta-hover);
+  border-color: var(--lasi-reuna-hover);
+  color: var(--väri-valkoinen);
 }
 
-.sähköposti__ikoni {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.sähköposti__ikoni,
+.linkedin__ikoni {
   width: var(--ikoni);
   height: var(--ikoni);
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 12px;
+  background: var(--korostus-pehmeä);
+  border: 1px solid rgba(127, 255, 212, 0.25);
 }
 
-.puhelinnumero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 25px;
-  border: solid 2px #ffffff;
-  padding: var(--väli-x2);
-  margin: var(--väli-x1);
-  gap: var(--väli-x2);
-  font-weight: bold;
+.linkedin:hover .linkedin__ikoni,
+.sähköposti:hover .sähköposti__ikoni {
+  animation: shake 0.5s infinite;
 }
 
-.puhelinnumero:hover {
-  background: #999999;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
-  transition: box-shadow 0.1s ease;
-  color: #3a3a3a;
+.yhteystieto__teksti span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--väri-teksti-himmeä);
 }
 
-.puhelin__ikoni {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: var(--ikoni);
-  height: var(--ikoni);
+.yhteystieto__teksti p {
+  margin: 2px 0 0;
+  font-size: 0.98rem;
+  font-weight: 600;
 }
 
 @keyframes shake {
@@ -175,12 +356,27 @@ h1 {
   }
 }
 
-.puhelinnumero:hover .puhelin__ikoni:hover {
-  display: inline-block;
+.puhelinnumero:hover .puhelin__ikoni,
+.sähköposti:hover .sähköposti__ikoni {
   animation: shake 0.5s infinite;
 }
 
-.sähköposti:hover .sähköposti__ikoni:hover {
-  display: inline-block;
-  animation: shake 0.5s infinite;
+/* Alatunniste */
+.alatunniste {
+  border-top: 1px solid var(--lasi-reuna);
+  padding: var(--väli-x4) 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--väri-teksti-himmeä);
+}
+
+@media (max-width: 600px) {
+  .navigaatio {
+    gap: 14px;
+    font-size: 0.88rem;
+  }
+
+  .hero {
+    padding: 44px 0 28px;
+  }
 }

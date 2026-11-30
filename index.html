@@ -2,45 +2,133 @@
 <html lang="fi">
 
 <head>
-  <title>Cott-AI Ohjelmoinnin portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cott-AI | Ohjelmoinnin portfolio</title>
   <link href="index.css" rel="stylesheet" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body>
   <header>
-    <div class="yläpalkki">
-      <h1 class="teksti">Ohjelmoinnin portfolio</h1>
+    <div class="säiliö yläpalkki">
+      <a href="#" class="brändi">Cott-AI<span>.dev</span></a>
+      <nav class="navigaatio">
+        <a href="#projektit">Projektit</a>
+        <a href="#yhteystiedot">Yhteystiedot</a>
+        <a href="https://github.com/Cott-AI" target="_blank" rel="noopener noreferrer" class="github-linkki">GitHub</a>
+      </nav>
     </div>
   </header>
-  <main>
-    <div class="sisältö__eka">
+
+  <main class="säiliö">
+    <section class="hero">
+      <span class="hero__tunniste">Ohjelmistokehitys · Web & Pelikehitys</span>
+      <h1 class="teksti">Ohjelmoinnin portfolio</h1>
+      <p class="hero__kuvaus">
+        Niko Arisalo — moderneja web-sovelluksia, rajapintaintegraatioita ja käyttöliittymiä.
+      </p>
+    </section>
+
+    <section id="projektit" class="sisältö__eka">
+      <div class="osion-otsikko">
+        <h2>Projektit</h2>
+        <p>Julkaistut sovellukset ja lähdekoodit</p>
+      </div>
+
       <ul class="projektit">
         <li class="projektit__lista">
-          <a href="https://pokedex-one-blue-46.vercel.app/" target="_blank" rel="noopener noreferrer">Pokédex (React,
-            REST API)</a>
-          | <a href="https://github.com/Cott-AI/pokedex" target="_blank" rel="noopener noreferrer">Lähdekoodi</a>
+          <div class="kortti__sisältö">
+            <div class="kortti__yläosa">
+              <h3>MyAnimeSearch</h3>
+              <div class="tagit">
+                <span>React</span>
+                <span>Vite</span>
+                <span>Axios</span>
+                <span>REST API</span>
+              </div>
+            </div>
+            <p class="kortti__kuvaus">
+              Anime-hakusovellus reaaliaikaisella haulla, monipuolisilla suodattimilla (tyyppi, ikäraja, pisteet) sekä
+              yhteisön suosituksilla.
+            </p>
+          </div>
+          <div class="kortti__linkit">
+            <a class="nappi nappi--ensisijainen" href="https://myanimesearch-sigma.vercel.app/" target="_blank"
+              rel="noopener noreferrer">
+              Live-demo
+            </a>
+            <a class="nappi nappi--toissijainen" href="https://github.com/Cott-AI/MyAnimeSearch" target="_blank"
+              rel="noopener noreferrer">
+              Lähdekoodi
+            </a>
+          </div>
         </li>
+
         <li class="projektit__lista">
-          <a href="https://myanimesearch-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">MyAnimeSearch (React, REST API)</a>
-          | <a href="https://github.com/Cott-AI/MyAnimeSearch" target="_blank" rel="noopener noreferrer">Lähdekoodi</a>
+          <div class="kortti__sisältö">
+            <div class="kortti__yläosa">
+              <h3>Pokédex</h3>
+              <div class="tagit">
+                <span>React</span>
+                <span>REST API</span>
+                <span>CSS3</span>
+              </div>
+            </div>
+            <p class="kortti__kuvaus">
+              Interaktiivinen Pokédex-sovellus Pokémonien selaamiseen, hakemiseen ja yksityiskohtaisten tilastojen
+              tarkasteluun.
+            </p>
+          </div>
+          <div class="kortti__linkit">
+            <a class="nappi nappi--ensisijainen" href="https://pokedex-one-blue-46.vercel.app/" target="_blank"
+              rel="noopener noreferrer">
+              Live-demo
+            </a>
+            <a class="nappi nappi--toissijainen" href="https://github.com/Cott-AI/pokedex" target="_blank"
+              rel="noopener noreferrer">
+              Lähdekoodi
+            </a>
+          </div>
         </li>
       </ul>
-    </div>
-    <div class="sisältö__toka">
+    </section>
+
+    <section id="yhteystiedot" class="sisältö__toka">
+      <div class="osion-otsikko">
+        <h2>Yhteystiedot</h2>
+        <p>Ota rohkeasti yhteyttä</p>
+      </div>
+
       <ul class="yhteystiedot">
-        <li class="sähköposti">
-          <img class="sähköposti__ikoni" src="email.svg" alt="Sähköposti" />
-          <p>niko.arisalo@hotmail.com</p>
+        <li>
+          <a class="sähköposti" href="mailto:niko.arisalo@hotmail.com">
+            <img class="sähköposti__ikoni" src="email.svg" alt="Sähköposti" />
+            <div class="yhteystieto__teksti">
+              <span>Sähköposti</span>
+              <p>niko.arisalo@hotmail.com</p>
+            </div>
+          </a>
         </li>
-        <li class="puhelinnumero">
-          <img class="puhelin__ikoni" src="puhelin.svg" alt="Puhelin" />
-          <p>+358509181601</p>
+        <li>
+          <a class="linkedin" href="https://www.linkedin.com/in/niko-arisalo-53644a255/" target="_blank"
+            rel="noopener noreferrer">
+            <img class="linkedin__ikoni" src="linkedin.svg" alt="LinkedIn" />
+            <div class="yhteystieto__teksti">
+              <span>LinkedIn</span>
+              <p>linkedin.com/in/niko-arisalo-53644a255</p>
+            </div>
+          </a>
         </li>
       </ul>
-    </div>
+    </section>
   </main>
+
+  <footer class="alatunniste">
+    <div class="säiliö">
+      <p>© 2026 Niko Arisalo · <a href="https://github.com/Cott-AI" target="_blank"
+          rel="noopener noreferrer">Cott-AI</a></p>
+    </div>
+  </footer>
 </body>
 
 </html>
