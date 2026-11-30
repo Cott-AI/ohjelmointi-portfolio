@@ -68,7 +68,6 @@ a:hover {
   padding: 0 var(--väli-x4);
 }
 
-/* Lasimainen yläpalkki */
 header {
   position: sticky;
   top: 0;
@@ -387,7 +386,6 @@ h1.teksti {
     padding: 12px 14px;
   }
 
-  /* Navigaatiolinkit siististi vierekkäin omalle rivilleen */
   header ul,
   nav ul,
   .nav-links {
