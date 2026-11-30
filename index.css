@@ -4,6 +4,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --fontti-perhe: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --ikoni: 22px;
   --väli-x1: 4px;
