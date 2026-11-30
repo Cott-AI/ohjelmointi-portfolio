@@ -380,27 +380,27 @@ h1.teksti {
   header,
   .navbar,
   .header-container {
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
     height: auto;
-    padding: 14px 16px;
-    gap: 10px;
+    padding: 12px 14px;
+    gap: 8px;
   }
 
-  /* Navigaatiolinkit rinnakkain vaakasuoraan, ei allekkain */
   header nav,
   header ul,
   .nav-links {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    gap: 10px;
+  }
+
+  header a,
+  nav a {
+    font-size: 0.84rem;
+    white-space: nowrap;
   }
 }
 
