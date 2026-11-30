@@ -79,24 +79,20 @@ header {
   border-bottom: 1px solid var(--lasi-reuna);
 }
 
-header a:first-child,
-.logo,
-.brand {
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
 .yläpalkki {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  height: 70px;
+  min-height: 70px;
 }
 
 .brändi {
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brändi span {
@@ -105,9 +101,14 @@ header a:first-child,
 
 .navigaatio {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: var(--väli-x4);
   font-size: 0.95rem;
+}
+
+.navigaatio a {
+  white-space: nowrap;
 }
 
 .github-linkki {
@@ -181,7 +182,7 @@ h1.teksti {
 
 .projektit {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--väli-x4);
   list-style: none;
   padding: 0;
@@ -361,11 +362,6 @@ h1.teksti {
   }
 }
 
-.puhelinnumero:hover .puhelin__ikoni,
-.sähköposti:hover .sähköposti__ikoni {
-  animation: shake 0.5s infinite;
-}
-
 /* Alatunniste */
 .alatunniste {
   border-top: 1px solid var(--lasi-reuna);
@@ -375,42 +371,36 @@ h1.teksti {
   color: var(--väri-teksti-himmeä);
 }
 
-@media (max-width: 768px) {
+/* Mobiiliresponsiivisuus */
+@media (max-width: 600px) {
+  .säiliö {
+    padding: 0 14px;
+  }
 
-  header,
-  .navbar,
-  .header-container {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    height: auto;
-    padding: 12px 14px;
+  .yläpalkki {
+    min-height: 58px;
     gap: 8px;
   }
 
-  header nav,
-  header ul,
-  .nav-links {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
+  .brändi {
+    font-size: 1rem;
   }
 
-  header a,
-  nav a {
-    font-size: 0.84rem;
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 600px) {
   .navigaatio {
-    gap: 14px;
-    font-size: 0.88rem;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .github-linkki {
+    padding: 4px 10px;
+    font-size: 0.76rem;
   }
 
   .hero {
     padding: 44px 0 28px;
+  }
+
+  .projektit__lista {
+    padding: 22px;
   }
 }
